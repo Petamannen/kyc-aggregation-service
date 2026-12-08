@@ -13,3 +13,10 @@ I am using Record instead of Class as it contains valuebased comparison and is m
 
 The KycAggregationService implements the funktionality requested, it will return the aggredated customer info from the database if it is already stored. Otherwise it will call the external api to get customer data before storing the aggregated customer inside its own SQLite database. 
 Lösningen hanterar dubbla inserts till databasen men inte dubbla slagningar mot det externa api:et om sökning skulle ske efter samma ännu ej lagrade ssn/customer. För att hantera detta skulle man kunna införa en singelton med låsning av ssn så att endast första requesten hämtar externa data. 
+
+The Test project is testning the KycDataMapper.
+It does not depend on any external services or database calls and it contains central logic for customer data which makes it suitable for testning.
+
+ 
+
+
